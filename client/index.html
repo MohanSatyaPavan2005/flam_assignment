@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collaborative Canvas</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Outlined" rel="stylesheet">
+</head>
+<body>
+
+  <div class="canvas-container">
+    <canvas id="drawing-canvas"></canvas>
+    <div id="cursors-container"></div>
+  </div>
+
+  <div class="history-controls panel">
+    <button id="undo" class="icon-button" title="Undo (Ctrl+Z)">
+      <span class="material-icons-outlined">undo</span>
+    </button>
+    <button id="redo" class="icon-button" title="Redo (Ctrl+Y)">
+      <span class="material-icons-outlined">redo</span>
+    </button>
+  </div>
+  
+  <div class="participants-panel panel">
+    <h3>Online</h3>
+    <ul id="users"></ul>
+  </div>
+
+  <div class="tool-palette panel">
+    <div class="tool" title="Brush">
+      <input type="radio" id="tool-brush" name="tool" value="brush" checked>
+      <label for="tool-brush">
+        <span class="material-icons-outlined">brush</span>
+      </label>
+    </div>
+    
+    <div class="tool" title="Line">
+      <input type="radio" id="tool-line" name="tool" value="line">
+      <label for="tool-line">
+        <span class="material-icons-outlined">horizontal_rule</span>
+      </label>
+    </div>
+
+    <div class="tool" title="Rectangle">
+      <input type="radio" id="tool-rect" name="tool" value="rect">
+      <label for="tool-rect">
+        <span class="material-icons-outlined">rectangle</span>
+      </label>
+    </div>
+
+    <div class="tool" title="Ellipse (Hold Shift for Circle)">
+      <input type="radio" id="tool-ellipse" name="tool" value="ellipse">
+      <label for="tool-ellipse">
+        <span class="material-icons-outlined">circle</span>
+      </label>
+    </div>
+
+    <div class="tool" title="Text">
+      <input type="radio" id="tool-text" name="tool" value="text">
+      <label for="tool-text">
+        <span class="material-icons-outlined">title</span>
+      </label>
+    </div>
+
+    <div class="tool" title="Eraser">
+      <input type="radio" id="tool-eraser" name="tool" value="eraser">
+      <label for="tool-eraser" id="eraser-label">
+        <span class="material-icons-outlined">remove</span>
+      </label>
+    </div>
+
+    <div class="separator"></div>
+
+    <div class="tool-option" title="Color">
+      <span class="material-icons-outlined">palette</span>
+      <input type="color" id="color" value="#007bff">
+    </div>
+    
+  </div>
+
+  <div class="tool-options panel">
+    <div class="tool-option-group" id="stroke-width-group">
+      <label for="strokeWidth">Width</label>
+      <input type="range" id="strokeWidth" min="1" max="50" value="5">
+    </div>
+    
+    <div class="tool-option-group" id="fill-style-group">
+      <label for="fillStyle">Style</label>
+      <select id="fillStyle">
+        <option value="outline" selected>Outline</option>
+        <option value="fill">Fill</option>
+        <option value="both">Both</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="zoom-controls panel">
+    <span id="zoom-level">100%</span>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="websocket.js"></script>
+  <script src="canvas.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

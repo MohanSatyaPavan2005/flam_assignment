@@ -1,0 +1,276 @@
+/* --- 1. Global Setup & Variables --- */
+
+:root {
+  --bg-primary: #1e1e1e;    /* Dark background */
+  --bg-secondary: #2a2a2a;  /* Lighter panel background */
+  --border-color: #444;     /* Borders and separators */
+  --text-primary: #e0e0e0;  /* Main text */
+  --text-secondary: #9e9e9e;/* Muted text */
+  --accent-color: #007bff;   /* Highlight color */
+  --shadow-color: rgba(0, 0, 0, 0.3);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; 
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  overflow: hidden;
+}
+
+/* --- 2. Canvas & Cursors --- */
+
+.canvas-container {
+  width: 100vw;
+  height: 100vh;
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: default;
+}
+
+#drawing-canvas {
+  display: block;
+  background-color: var(--bg-primary);
+}
+
+#cursors-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; 
+}
+
+.cursor {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: transform 0.05s linear;
+}
+
+/* --- 3. Floating Panels --- */
+
+.panel {
+  position: absolute;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px var(--shadow-color);
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  z-index: 10;
+}
+
+.history-controls {
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%); 
+  gap: 8px;
+}
+
+.participants-panel {
+  top: 20px;
+  right: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 150px;
+  max-height: 200px;
+}
+
+.participants-panel h3 {
+  font-size: 14px;
+  font-weight: 600;
+  padding-bottom: 5px;
+  border-bottom: 1px solid var(--border-color);
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+.participants-panel ul {
+  list-style: none;
+  width: 100%;
+  overflow-y: auto;
+}
+
+.participants-panel li {
+  font-size: 13px;
+  padding: 2px 0;
+}
+
+.tool-palette {
+  top: 50%;
+  left: 20px;
+  transform: translateY(-50%); 
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* This is the new style that was missing */
+.tool-options {
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  gap: 20px;
+}
+
+.tool-option-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  color: var(--text-secondary);
+}
+
+.tool-option-group label {
+  font-size: 12px;
+}
+
+/* Hide options by default, JS will show them */
+.tool-option-group {
+  display: none;
+}
+
+select {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 2px;
+}
+
+/* This is the new style that was missing */
+.zoom-controls {
+  bottom: 20px;
+  right: 20px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+
+/* --- 4. Tool & Input Styling --- */
+
+.tool input[type="radio"] {
+  display: none;
+}
+
+.tool label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  cursor: pointer;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.tool label:hover {
+  background-color: #333;
+  color: var(--text-primary);
+}
+
+.tool input[type="radio"]:checked + label {
+  background-color: var(--accent-color);
+  color: white;
+}
+
+.separator {
+  width: 80%;
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 5px 0;
+}
+
+.tool-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  width: 100%; 
+}
+
+.tool-option input[type="color"] {
+  width: 28px;
+  height: 28px;
+  border: none;
+  padding: 0;
+  background: none;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+}
+.tool-option input[type="color"]::-webkit-color-swatch-wrapper {
+  padding: 0;
+}
+.tool-option input[type="color"]::-webkit-color-swatch {
+  border: none;
+  border-radius: 50%;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100px;
+  height: 3px;
+  background: var(--border-color);
+  outline: none;
+  opacity: 0.7;
+  transition: opacity .2s;
+  cursor: pointer;
+}
+input[type="range"]:hover {
+  opacity: 1;
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 12px;
+  background: var(--text-primary);
+  border-radius: 50%;
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.icon-button:hover {
+  background-color: #333;
+  color: var(--text-primary);
+}
+
+.icon-button:active {
+  transform: scale(0.95);
+}
+
+.text-input-overlay {
+  position: absolute;
+  border: 1px dashed var(--accent-color);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-size: 20px; 
+  padding: 2px;
+  z-index: 100; 
+}
